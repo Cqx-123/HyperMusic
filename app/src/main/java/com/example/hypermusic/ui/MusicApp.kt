@@ -143,7 +143,7 @@ fun MusicApp() {
     }
 }
 
-/** 自绘暂停图标（两条圆角竖条），不依赖 material-icons-extended，省 APK 体积。 */
+/** 自绘暂停图标（两条圆角竖条），不依赖 material-icons-extended。 */
 @Composable
 private fun PauseGlyph(
     modifier: Modifier = Modifier,
@@ -151,7 +151,7 @@ private fun PauseGlyph(
 ) {
     Canvas(modifier) {
         val barWidth = size.width * 0.26f
-        val gap = (size.width - barWidth * 2f) / 2f
+        val gap = size.width - barWidth * 2f
         val corner = CornerRadius(barWidth / 2f, barWidth / 2f)
         drawRoundRect(
             color = tint,
@@ -161,7 +161,7 @@ private fun PauseGlyph(
         )
         drawRoundRect(
             color = tint,
-            topLeft = Offset(barWidth + gap * 2f, 0f),
+            topLeft = Offset(barWidth + gap, 0f),
             size = Size(barWidth, size.height),
             cornerRadius = corner,
         )
